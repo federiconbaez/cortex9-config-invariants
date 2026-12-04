@@ -1,0 +1,15 @@
+[package]
+name = "cfginv-domain"
+description = "Dominio puro: DSL de invariantes, aritmetica racional y busqueda de contraejemplos"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

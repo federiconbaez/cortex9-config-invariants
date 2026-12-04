@@ -1,0 +1,29 @@
+{
+  "case": "25-edge-capacity-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "be:hpa.minReplicas": 15
+          }
+        ]
+      },
+      "current": {
+        "be:hpa.minReplicas": 15
+      },
+      "name": "el-minimo-aguanta-el-limite",
+      "repair": {
+        "cost": 1,
+        "kind": "found",
+        "points": [
+          {
+            "be:hpa.minReplicas": 16
+          }
+        ]
+      },
+      "status": "violated"
+    }
+  ]
+}

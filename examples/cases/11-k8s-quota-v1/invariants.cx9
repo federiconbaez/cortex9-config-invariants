@@ -1,0 +1,6 @@
+file hpa = "deploy.yaml"
+file quota = "quota.toml"
+var hpa:spec.maxReplicas in 1..14
+invariant cabe-en-la-cuota:
+    hpa:spec.maxReplicas * bytes(hpa:spec.template.containers[0].resources.limits.memory)
+      <= bytes(quota:spec.hard."limits.memory")

@@ -1,0 +1,5 @@
+file gw = "gateway.yaml"
+file cli = "client.json"
+var cli:http.retries in 0..5
+invariant reintentos-dentro-del-timeout:
+    cli:http.retries * (ms(cli:http.perTryTimeout) + ms(cli:http.backoff)) < ms(gw:route.upstream.timeout)

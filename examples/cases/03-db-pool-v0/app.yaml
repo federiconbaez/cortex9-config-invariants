@@ -1,0 +1,5 @@
+replicas: 6
+database:
+  pool:
+    maxOpen: 6
+    maxIdle: 4

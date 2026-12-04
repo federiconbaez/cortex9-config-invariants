@@ -1,0 +1,16 @@
+{
+  "case": "05-edge-capacity-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "be:hpa.minReplicas": 19
+      },
+      "name": "el-minimo-aguanta-el-limite",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

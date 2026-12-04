@@ -1,0 +1,6 @@
+{
+  "config": {
+    "replication.factor": 3,
+    "min.insync.replicas": 2
+  }
+}

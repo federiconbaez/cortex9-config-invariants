@@ -1,0 +1,4 @@
+capacity:
+  rps_per_pod: 150
+hpa:
+  minReplicas: 30

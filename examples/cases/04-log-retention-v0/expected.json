@@ -1,0 +1,16 @@
+{
+  "case": "04-log-retention-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "loki:limits_config.retention_period_days": 7
+      },
+      "name": "retencion-entra-en-disco",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

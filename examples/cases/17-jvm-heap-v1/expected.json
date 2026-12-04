@@ -1,0 +1,23 @@
+{
+  "case": "17-jvm-heap-v1",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 40,
+        "points": [
+          {
+            "jvm:heap.max_mb": 769
+          }
+        ]
+      },
+      "current": {
+        "jvm:heap.max_mb": 729
+      },
+      "name": "heap-deja-25-por-ciento",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case": "19-cdn-ttl-v1",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 778,
+        "points": [
+          {
+            "cdn:cache.ttl_seconds": 3600
+          }
+        ]
+      },
+      "current": {
+        "cdn:cache.ttl_seconds": 2822
+      },
+      "name": "cdn-no-sirve-viejo",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "case": "27-jvm-heap-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "jvm:heap.max_mb": 858
+          }
+        ]
+      },
+      "current": {
+        "jvm:heap.max_mb": 858
+      },
+      "name": "heap-deja-25-por-ciento",
+      "repair": {
+        "cost": 90,
+        "kind": "found",
+        "points": [
+          {
+            "jvm:heap.max_mb": 768
+          }
+        ]
+      },
+      "status": "violated"
+    }
+  ]
+}

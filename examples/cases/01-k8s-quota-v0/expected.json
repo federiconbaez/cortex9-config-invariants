@@ -1,0 +1,16 @@
+{
+  "case": "01-k8s-quota-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "hpa:spec.maxReplicas": 2
+      },
+      "name": "cabe-en-la-cuota",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

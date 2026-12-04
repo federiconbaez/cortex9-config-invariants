@@ -1,0 +1,16 @@
+{
+  "case": "10-cpu-quota-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "w:replicas": 12
+      },
+      "name": "cpu-dentro-de-la-cuota",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

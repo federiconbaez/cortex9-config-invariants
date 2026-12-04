@@ -1,0 +1,29 @@
+{
+  "case": "24-log-retention-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "loki:limits_config.retention_period_days": 35
+          }
+        ]
+      },
+      "current": {
+        "loki:limits_config.retention_period_days": 35
+      },
+      "name": "retencion-entra-en-disco",
+      "repair": {
+        "cost": 3,
+        "kind": "found",
+        "points": [
+          {
+            "loki:limits_config.retention_period_days": 32
+          }
+        ]
+      },
+      "status": "violated"
+    }
+  ]
+}

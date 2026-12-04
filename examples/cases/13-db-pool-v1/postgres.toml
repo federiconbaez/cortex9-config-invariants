@@ -1,0 +1,2 @@
+max_connections = 150
+superuser_reserved_connections = 5

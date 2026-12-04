@@ -1,0 +1,16 @@
+{
+  "case": "09-cdn-ttl-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "cdn:cache.ttl_seconds": 397
+      },
+      "name": "cdn-no-sirve-viejo",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

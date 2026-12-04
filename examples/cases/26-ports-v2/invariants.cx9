@@ -1,0 +1,4 @@
+file svc = "service.json"
+file dep = "deployment.yaml"
+invariant service-apunta-al-contenedor: svc:spec.ports[0].targetPort == dep:spec.containers[0].ports[0].containerPort
+invariant probe-en-el-puerto: dep:spec.containers[0].readinessProbe.httpGet.port == dep:spec.containers[0].ports[0].containerPort

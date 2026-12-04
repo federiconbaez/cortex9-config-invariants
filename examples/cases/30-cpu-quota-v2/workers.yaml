@@ -1,0 +1,4 @@
+replicas: 17
+resources:
+  requests:
+    cpu: 0.25

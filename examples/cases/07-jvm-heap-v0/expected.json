@@ -1,0 +1,16 @@
+{
+  "case": "07-jvm-heap-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "jvm:heap.max_mb": 678
+      },
+      "name": "heap-deja-25-por-ciento",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "case": "22-retry-budget-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "cli:http.retries": 3
+          }
+        ]
+      },
+      "current": {
+        "cli:http.retries": 3
+      },
+      "name": "reintentos-dentro-del-timeout",
+      "repair": {
+        "cost": 1,
+        "kind": "found",
+        "points": [
+          {
+            "cli:http.retries": 2
+          }
+        ]
+      },
+      "status": "violated"
+    }
+  ]
+}

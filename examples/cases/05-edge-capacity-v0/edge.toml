@@ -1,0 +1,2 @@
+[ratelimit]
+requests_per_second = 2500

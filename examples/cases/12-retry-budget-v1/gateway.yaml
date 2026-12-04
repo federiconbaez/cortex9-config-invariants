@@ -1,0 +1,3 @@
+route:
+  upstream:
+    timeout: 60s

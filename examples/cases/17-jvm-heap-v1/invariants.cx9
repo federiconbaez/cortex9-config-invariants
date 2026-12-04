@@ -1,0 +1,5 @@
+file jvm = "jvm.toml"
+file pod = "pod.yaml"
+var jvm:heap.max_mb in 128..1024
+invariant heap-deja-25-por-ciento:
+    jvm:heap.max_mb <= bytes(pod:resources.limits.memory) / bytes("1Mi") * 3 / 4

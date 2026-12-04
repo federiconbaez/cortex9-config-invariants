@@ -1,0 +1,4 @@
+file w = "workers.yaml"
+file ns = "namespace.toml"
+var w:replicas in 0..16
+invariant cpu-dentro-de-la-cuota: w:replicas * w:resources.requests.cpu <= ns:quota.cpu

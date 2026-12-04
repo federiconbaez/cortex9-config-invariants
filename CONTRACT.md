@@ -83,14 +83,14 @@ Los adapters de un mismo puerto pasan la misma suite de contrato.
 
 ## 7. Criterios de aceptación
 
-- [ ] **A1** 30 casos en `examples/cases/`: estado y costo del contraejemplo
+- [x] **A1** 30 casos en `examples/cases/`: estado y costo del contraejemplo
   coinciden con `expected.json`, calculado por un oráculo independiente en
   Python que enumera la caja completa — `make demo`.
-- [ ] **A2** 500 instancias lineales aleatorias (semilla 519): el costo del
+- [x] **A2** 500 instancias lineales aleatorias (semilla 519): el costo del
   `GreedyBoxSolver` es igual al del `BruteForceSolver` en todas — `make demo`.
-- [ ] **A3** I1–I4 como propiedades (proptest) — `cargo test`.
-- [ ] **A4** Dominio puro — test `crates/arch`.
-- [ ] **A5** El parser del DSL y los de unidades no entran en pánico con
+- [x] **A3** I1–I4 como propiedades (proptest) — `cargo test`.
+- [x] **A4** Dominio puro — test `crates/arch`.
+- [x] **A5** El parser del DSL y los de unidades no entran en pánico con
   ninguna entrada — fuzz con proptest.
 
 ## 8. Límites conocidos

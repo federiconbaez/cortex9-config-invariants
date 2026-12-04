@@ -1,0 +1,23 @@
+{
+  "case": "20-cpu-quota-v1",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 18,
+        "points": [
+          {
+            "w:replicas": 33
+          }
+        ]
+      },
+      "current": {
+        "w:replicas": 15
+      },
+      "name": "cpu-dentro-de-la-cuota",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

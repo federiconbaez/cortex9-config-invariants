@@ -1,0 +1,5 @@
+file edge = "edge.toml"
+file be = "backend.yaml"
+var be:hpa.minReplicas in 24..40
+invariant el-minimo-aguanta-el-limite:
+    be:hpa.minReplicas * be:capacity.rps_per_pod >= edge:ratelimit.requests_per_second

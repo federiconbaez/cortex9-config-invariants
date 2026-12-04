@@ -1,0 +1,16 @@
+{
+  "case": "02-retry-budget-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "cli:http.retries": 19
+      },
+      "name": "reintentos-dentro-del-timeout",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "case": "21-k8s-quota-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "hpa:spec.maxReplicas": 23
+          }
+        ]
+      },
+      "current": {
+        "hpa:spec.maxReplicas": 23
+      },
+      "name": "cabe-en-la-cuota",
+      "repair": {
+        "cost": 2,
+        "kind": "found",
+        "points": [
+          {
+            "hpa:spec.maxReplicas": 21
+          }
+        ]
+      },
+      "status": "violated"
+    }
+  ]
+}

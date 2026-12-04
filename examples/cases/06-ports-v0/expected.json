@@ -1,0 +1,23 @@
+{
+  "case": "06-ports-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {},
+      "name": "service-apunta-al-contenedor",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "holds"
+    },
+    {
+      "counterexample": null,
+      "current": {},
+      "name": "probe-en-el-puerto",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "holds"
+    }
+  ]
+}

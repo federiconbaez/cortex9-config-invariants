@@ -1,0 +1,20 @@
+[package]
+name = "cfginv-adapters"
+description = "Adapters: YAML/TOML/JSON, solvers, reportes y azar"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+cfginv-domain = { path = "../domain" }
+cfginv-ports = { path = "../ports" }
+serde_json = "1"
+toml = "0.8"
+yaml-rust2 = "0.10"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

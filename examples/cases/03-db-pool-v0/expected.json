@@ -1,0 +1,34 @@
+{
+  "case": "03-db-pool-v0",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {
+        "app:database.pool.maxOpen": 6
+      },
+      "name": "pool-total-entra-en-postgres",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "proven"
+    },
+    {
+      "counterexample": {
+        "cost": 3,
+        "points": [
+          {
+            "app:database.pool.maxOpen": 3
+          }
+        ]
+      },
+      "current": {
+        "app:database.pool.maxOpen": 6
+      },
+      "name": "idle-menor-que-open",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

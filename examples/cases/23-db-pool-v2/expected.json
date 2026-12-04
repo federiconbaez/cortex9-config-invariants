@@ -1,0 +1,47 @@
+{
+  "case": "23-db-pool-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {
+            "app:database.pool.maxOpen": 33
+          }
+        ]
+      },
+      "current": {
+        "app:database.pool.maxOpen": 33
+      },
+      "name": "pool-total-entra-en-postgres",
+      "repair": {
+        "cost": 2,
+        "kind": "found",
+        "points": [
+          {
+            "app:database.pool.maxOpen": 31
+          }
+        ]
+      },
+      "status": "violated"
+    },
+    {
+      "counterexample": {
+        "cost": 30,
+        "points": [
+          {
+            "app:database.pool.maxOpen": 3
+          }
+        ]
+      },
+      "current": {
+        "app:database.pool.maxOpen": 33
+      },
+      "name": "idle-menor-que-open",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+file app = "app.yaml"
+file pg = "postgres.toml"
+var app:database.pool.maxOpen in 1..36
+invariant pool-total-entra-en-postgres:
+    app:replicas * app:database.pool.maxOpen + pg:superuser_reserved_connections <= pg:max_connections
+invariant idle-menor-que-open: app:database.pool.maxIdle <= app:database.pool.maxOpen

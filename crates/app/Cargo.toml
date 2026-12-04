@@ -1,0 +1,28 @@
+[package]
+name = "cx9-config-invariants"
+description = "Verifica invariantes numericas entre archivos YAML, TOML y JSON y devuelve el contraejemplo minimo"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cfginv_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cx9-config-invariants"
+path = "src/main.rs"
+
+[dependencies]
+cfginv-domain = { path = "../domain" }
+cfginv-ports = { path = "../ports" }
+cfginv-adapters = { path = "../adapters" }
+clap = { version = "4.5", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

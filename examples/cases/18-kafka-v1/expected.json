@@ -1,0 +1,25 @@
+{
+  "case": "18-kafka-v1",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 2,
+        "points": [
+          {
+            "t:config.\"min.insync.replicas\"": 1,
+            "t:config.\"replication.factor\"": 6
+          }
+        ]
+      },
+      "current": {
+        "t:config.\"min.insync.replicas\"": 1,
+        "t:config.\"replication.factor\"": 4
+      },
+      "name": "replicas-coherentes",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "at-risk"
+    }
+  ]
+}

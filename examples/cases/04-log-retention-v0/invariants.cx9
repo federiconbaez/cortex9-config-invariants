@@ -1,0 +1,7 @@
+file loki = "loki.yaml"
+file m = "metrics.json"
+file vol = "volume.toml"
+var loki:limits_config.retention_period_days in 1..32
+# Dejar 20 % libre del volumen.
+invariant retencion-entra-en-disco:
+    loki:limits_config.retention_period_days * bytes(m:ingest.daily) <= bytes(vol:pvc.size) * 0.8

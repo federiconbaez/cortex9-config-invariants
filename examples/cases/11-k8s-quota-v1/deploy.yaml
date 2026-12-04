@@ -1,0 +1,11 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+spec:
+  minReplicas: 1
+  maxReplicas: 5
+  template:
+    containers:
+      - name: api
+        resources:
+          limits:
+            memory: 512Mi

@@ -1,0 +1,13 @@
+[package]
+name = "cfginv-ports"
+description = "Puertos de cortex9-config-invariants"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+cfginv-domain = { path = "../domain" }
+
+[lints]
+workspace = true

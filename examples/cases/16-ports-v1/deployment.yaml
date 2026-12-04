@@ -1,0 +1,8 @@
+spec:
+  containers:
+    - name: web
+      ports:
+        - containerPort: 3000
+      readinessProbe:
+        httpGet:
+          port: 3001

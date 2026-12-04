@@ -1,0 +1,4 @@
+file cdn = "cdn.json"
+file o = "origin.yaml"
+var cdn:cache.ttl_seconds in 0..3900
+invariant cdn-no-sirve-viejo: cdn:cache.ttl_seconds * 1000 < ms(o:headers.maxAge)

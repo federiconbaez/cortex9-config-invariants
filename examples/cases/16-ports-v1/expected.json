@@ -1,0 +1,28 @@
+{
+  "case": "16-ports-v1",
+  "invariants": [
+    {
+      "counterexample": null,
+      "current": {},
+      "name": "service-apunta-al-contenedor",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "holds"
+    },
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {}
+        ]
+      },
+      "current": {},
+      "name": "probe-en-el-puerto",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "violated"
+    }
+  ]
+}

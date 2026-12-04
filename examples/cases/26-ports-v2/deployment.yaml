@@ -1,0 +1,8 @@
+spec:
+  containers:
+    - name: web
+      ports:
+        - containerPort: 8080
+      readinessProbe:
+        httpGet:
+          port: 8080

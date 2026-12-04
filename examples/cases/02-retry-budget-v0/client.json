@@ -1,0 +1,7 @@
+{
+  "http": {
+    "retries": 19,
+    "perTryTimeout": "2s",
+    "backoff": "250ms"
+  }
+}

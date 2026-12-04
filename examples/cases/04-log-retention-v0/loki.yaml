@@ -1,0 +1,2 @@
+limits_config:
+  retention_period_days: 7

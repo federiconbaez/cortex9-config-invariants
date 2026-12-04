@@ -1,0 +1,28 @@
+{
+  "case": "26-ports-v2",
+  "invariants": [
+    {
+      "counterexample": {
+        "cost": 0,
+        "points": [
+          {}
+        ]
+      },
+      "current": {},
+      "name": "service-apunta-al-contenedor",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "violated"
+    },
+    {
+      "counterexample": null,
+      "current": {},
+      "name": "probe-en-el-puerto",
+      "repair": {
+        "kind": "not-applicable"
+      },
+      "status": "holds"
+    }
+  ]
+}
