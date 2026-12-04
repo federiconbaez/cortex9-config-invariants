@@ -1,0 +1,116 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: instalar gitleaks
+        run: |
+          scripts/retry.sh 3 curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tgz
+          tar xzf gitleaks.tgz gitleaks && sudo install gitleaks /usr/local/bin/gitleaks
+      - name: gitleaks (historia completa)
+        run: gitleaks git . --no-banner --redact -c .gitleaks.toml
+      - name: datos personales
+        run: scripts/guard-pii.sh
+      - name: autotest de los guards
+        run: scripts/test-guards.sh
+      - name: sin licencia ni marcadores pendientes
+        run: |
+          if ls LICENSE* NOTICE* COPYING* 2>/dev/null; then echo "::error::archivo de licencia"; exit 1; fi
+          if grep -rnE '(TODO|FIXME|XXX|unimplemented!|todo!\()' --exclude-dir=.git --exclude-dir=target --exclude=ci.yml .; then echo "::error::marcador pendiente"; exit 1; fi
+      - name: formato e identidad de los commits del PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          scripts/check-commits.sh "$BASE..$HEAD"
+          for sha in $(git rev-list "$BASE..$HEAD"); do
+            git log -1 --format=%B "$sha" > msg.txt
+            scripts/check-commit-msg.sh msg.txt || { echo "::error::$sha"; exit 1; }
+          done
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt, llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+      - name: clippy -D warnings (pedantic)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: tests (dominio, contratos, propiedades, reglas de capas)
+        run: cargo test --workspace
+      - name: cobertura
+        run: |
+          curl -sSfL https://github.com/taiki-e/cargo-llvm-cov/releases/download/v0.9.3/cargo-llvm-cov-x86_64-unknown-linux-gnu.tar.gz | tar xz -C ~/.cargo/bin
+          set -o pipefail
+          cargo llvm-cov --workspace --summary-only --fail-under-lines 95 | tee cover.txt
+          tail -1 cover.txt >> "$GITHUB_STEP_SUMMARY"
+
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: instalar cargo-mutants 27.1.0
+        run: curl -sSfL https://github.com/sourcefrog/cargo-mutants/releases/download/v27.1.0/cargo-mutants-x86_64-unknown-linux-gnu.tar.gz | tar xz -C ~/.cargo/bin && cargo mutants --version
+      - name: gate de mutación (umbral en el Makefile)
+        run: |
+          set -o pipefail
+          make mutation JOBS=4 | tee mut.txt
+          grep eficacia mut.txt >> "$GITHUB_STEP_SUMMARY"
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: oráculo independiente reproduce los expected.json
+        run: |
+          python3 scripts/gen_cases.py --out /tmp/cases
+          diff -r /tmp/cases examples/cases
+      - name: make demo (criterio de aceptación)
+        run: |
+          set -o pipefail
+          make demo | tee demo.txt
+          cat demo.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: demo --json dice ok
+        run: cargo run --release -q -p cx9-config-invariants -- demo --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["cases"], d["instances"]["agree"]); sys.exit(0 if d["ok"] else 1)'
+      - name: instalación en un comando y códigos de salida
+        run: |
+          cargo install --path crates/app --locked --root /tmp/inst
+          /tmp/inst/bin/cx9-config-invariants --help
+          set +e
+          /tmp/inst/bin/cx9-config-invariants check examples/cases/01-k8s-quota-v0/invariants.cx9; a=$?
+          /tmp/inst/bin/cx9-config-invariants check examples/cases/11-k8s-quota-v1/invariants.cx9; b=$?
+          /tmp/inst/bin/cx9-config-invariants check no-existe.cx9; c=$?
+          echo "códigos: $a $b $c"; [ "$a" = 0 ] && [ "$b" = 1 ] && [ "$c" = 2 ]
