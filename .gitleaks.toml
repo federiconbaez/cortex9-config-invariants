@@ -1,0 +1,11 @@
+# Reglas por defecto de gitleaks mas una regla propia del repo.
+title = "cortex9-config-invariants"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cx9-inline-secret"
+description = "Asignacion literal de password/secret/token en codigo o config"
+regex = '''(?i)\b(password|passwd|secret|api[_-]?key|token)\b\s*[:=]\s*["'][A-Za-z0-9/+_\-]{12,}["']'''
+keywords = ["password", "passwd", "secret", "api_key", "api-key", "apikey", "token"]

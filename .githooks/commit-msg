@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Hook commit-msg: delega en scripts/check-commit-msg.sh (el mismo que corre el CI).
+root="$(git rev-parse --show-toplevel)"
+exec "$root/scripts/check-commit-msg.sh" "$1"
