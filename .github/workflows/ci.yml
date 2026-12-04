@@ -26,8 +26,8 @@ jobs:
           fetch-depth: 0
       - name: instalar gitleaks
         run: |
-          scripts/retry.sh 3 curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tgz
-          tar xzf gitleaks.tgz gitleaks && sudo install gitleaks /usr/local/bin/gitleaks
+          scripts/retry.sh 3 curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tgz"
+          tar xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks && sudo install "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
       - name: gitleaks (historia completa)
         run: gitleaks git . --no-banner --redact -c .gitleaks.toml
       - name: datos personales
@@ -37,7 +37,7 @@ jobs:
       - name: sin licencia ni marcadores pendientes
         run: |
           if ls LICENSE* NOTICE* COPYING* 2>/dev/null; then echo "::error::archivo de licencia"; exit 1; fi
-          if grep -rnE '(TODO|FIXME|XXX|unimplemented!|todo!\()' --exclude-dir=.git --exclude-dir=target --exclude=ci.yml .; then echo "::error::marcador pendiente"; exit 1; fi
+          if git grep -nIE '(TODO|FIXME|XXX|unimplemented!|todo!\()' -- . ':(exclude).github/workflows/ci.yml'; then echo "::error::marcador pendiente"; exit 1; fi
       - name: formato e identidad de los commits del PR
         if: github.event_name == 'pull_request'
         env:
